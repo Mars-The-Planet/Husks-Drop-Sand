@@ -19,10 +19,10 @@ public class HusksSand {
     public static final Supplier<MapCodec<HuskLootModifier>> MY_LOOT_MODIFIER =
             GLOBAL_LOOT_MODIFIER_SERIALIZERS.register("husklootmodifier", () -> HuskLootModifier.CODEC);
 
-    public HusksSand() {
+    public HusksSand(FMLJavaModLoadingContext context) {
         CommonClass.init();
 
-        var modEventBus = FMLJavaModLoadingContext.get().getModBusGroup();
+        var modEventBus = context.getModBusGroup();
         GLOBAL_LOOT_MODIFIER_SERIALIZERS.register(modEventBus);
     }
 }
