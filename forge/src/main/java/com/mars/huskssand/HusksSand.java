@@ -2,10 +2,10 @@ package com.mars.huskssand;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraftforge.common.loot.IGlobalLootModifier;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import java.util.function.Supplier;
 
@@ -19,10 +19,10 @@ public class HusksSand {
     public static final Supplier<MapCodec<HuskLootModifier>> MY_LOOT_MODIFIER =
             GLOBAL_LOOT_MODIFIER_SERIALIZERS.register("husklootmodifier", () -> HuskLootModifier.CODEC);
 
-    public HusksSand() {
+    public HusksSand(FMLJavaModLoadingContext context) {
         CommonClass.init();
 
-        var modEventBus = FMLJavaModLoadingContext.get().getModBusGroup();
+        var modEventBus = context.getModBusGroup();
         GLOBAL_LOOT_MODIFIER_SERIALIZERS.register(modEventBus);
     }
 }
